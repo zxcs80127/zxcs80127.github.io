@@ -1,0 +1,1415 @@
+Warning: truncated output (original token count: 29038)
+Total output lines: 1496
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>美國運通簽帳白金卡｜首刷優惠與權益管家</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', 'Noto Sans TC', system-ui, -apple-system, sans-serif;
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+    .platinum-card-gradient {
+      background: linear-gradient(135deg, #d8dee9 0%, #9aa5b4 28%, #eef2f6 52%, #7f8c9d 78%, #cbd5e1 100%);
+      color: #0f172a;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      backdrop-filter: blur(12px);
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    input[type="range"] {
+      accent-color: #e5c158;
+    }
+  </style>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    .leaflet-popup-content-wrapper { background: #0f172a; color: #e2e8f0; border: 1px solid rgba(229,193,88,0.4); border-radius: 12px; }
+    .leaflet-popup-tip { background: #0f172a; }
+    .leaflet-popup-close-button { color: #94a3b8 !important; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased overflow-x-hidden selection:bg-amber-400/30 selection:text-amber-100">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0">
+    <div class="flex items-center gap-2.5 px-4 py-3 rounded-xl bg-slate-800 border border-amber-400/40 shadow-2xl text-sm font-medium text-slate-100">
+      <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+      <span id="toast-msg">已儲存變更</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation -->
+  <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-slate-950/95 backdrop-blur-md">
+    <div class="max-w-6xl mx-auto px-3.5 sm:px-6">
+      <div class="flex flex-wrap items-center justify-between gap-2.5 py-3">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-6 rounded-md platinum-card-gradient flex items-center justify-center shadow-md border border-white/40 shrink-0">
+            <span class="text-[9px] font-extrabold tracking-tighter text-slate-900">AMEX</span>
+          </div>
+          <div>
+            <h1 class="text-sm sm:text-lg font-bold tracking-tight text-white leading-tight">美國運通簽帳白金卡管家</h1>
+            <p class="text-[11px] text-slate-400">2026 台灣版完整權益・限時禮遇・首刷追蹤</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="header-progress-pill" class="px-2.5 py-1 rounded-full bg-slate-900 border border-slate-700/80 text-xs font-medium flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span class="text-slate-300">首刷</span>
+            <span id="header-progress-pct" class="font-bold text-amber-300">0%</span>
+          </div>
+          <button type="button" id="open-backup-modal-btn" class="px-2.5 py-1 rounded-full bg-amber-400/15 hover:bg-amber-400/25 border border-amber-400/40 text-xs font-semibold text-amber-200 flex items-center gap-1 transition-colors">
+            <i data-lucide="save" class="w-3.5 h-3.5"></i>
+            <span>記憶／備份</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Navigation -->
+      <nav class="flex gap-1 overflow-x-auto scrollbar-hide -mb-px pb-0.5" aria-label="主要功能導覽">
+        <button type="button" data-tab="welcome" class="tab-btn whitespace-nowrap px-3 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-300 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="gift" class="w-4 h-4"></i>
+          <span>首刷攻略</span>
+        </button>
+        <button type="button" data-tab="benefits" class="tab-btn whitespace-nowrap px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span>權益與限時優惠</span>
+        </button>
+        <button type="button" data-tab="directory" class="tab-btn whitespace-nowrap px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="utensils" class="w-4 h-4"></i>
+          <span>飯店與餐廳名單</span>
+        </button>
+        <button type="button" data-tab="map" class="tab-btn whitespace-nowrap px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="map-pin" class="w-4 h-4"></i>
+          <span>貴賓室＆停車地圖</span>
+        </button>
+        <button type="button" data-tab="calculator" class="tab-btn whitespace-nowrap px-3 py-2.5 text-xs sm:text-sm font-medium border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center gap-1.5 transition-colors">
+          <i data-lucide="calculator" class="w-4 h-4"></i>
+          <span>回本試算</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 space-y-5">
+
+    <!-- ==================== TAB 1: 首刷攻略 ==================== -->
+    <section id="tab-welcome" class="tab-panel space-y-5">
+
+      <!-- 2026 Year-End Urgent Alert -->
+      <div class="rounded-2xl bg-gradient-to-r from-amber-500/15 via-amber-500/10 to-slate-900 border border-amber-400/35 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="p-2 rounded-xl bg-amber-400/20 text-amber-300 shrink-0 mt-0.5">
+            <i data-lucide="clock" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h2 class="text-sm font-bold text-amber-200">2026 年底前必用權益提醒（12/31 到期）</h2>
+            <p class="text-xs text-slate-300 mt-0.5 leading-relaxed">
+              核卡後 <strong>7–14 個工作天</strong> 開放登錄《白金美饌‧非同凡饗》，2026 下半年（台灣 NT$2,500 ＋ 海外 NT$2,500）只到 <strong>12/31</strong>！另外「週五購物趣（每週五滿 NT$2,000 回 NT$100）」、「串流影音回饋」、「人壽保費 50% 積分加碼」與「Apple 積分 6 折」也都在 12/31 截止。
+            </p>
+          </div>
+        </div>
+        <button type="button" id="jump-to-dining-btn" class="shrink-0 w-full sm:w-auto px-3.5 py-2.5 rounded-xl bg-amber-400/20 hover:bg-amber-400/30 border border-amber-400/40 text-xs font-semibold text-amber-200 transition-colors">
+          查看指定餐廳名單
+        </button>
+      </div>
+
+      <!-- Top Grid: Card & Welcome Offer Selector + Progress -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+
+        <!-- Left: Card Visual & Offer Plan -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="platinum-card-gradient rounded-2xl p-5 shadow-2xl border border-white/50 relative overflow-hidden">
+            <div class="flex justify-between items-start">
+              <div>
+                <p class="text-[10px] font-bold uppercase tracking-widest text-slate-700">The Platinum Card®</p>
+                <p class="text-base font-extrabold text-slate-900 mt-0.5">美國運通簽帳白金卡</p>
+              </div>
+              <span class="px-2.5 py-0.5 rounded-full bg-slate-900/15 text-slate-900 text-[11px] font-bold">年費 NT$36,800</span>
+            </div>
+            <div class="my-5 flex items-center gap-3">
+              <div class="w-10 h-7 rounded bg-gradient-to-br from-amber-200 to-amber-500 border border-amber-700/30 opacity-90"></div>
+              <span class="text-xs font-semibold tracking-widest text-slate-700">金屬主卡 ＋ 2 張免費附屬卡</span>
+            </div>
+            <div class="flex flex-wrap items-end justify-between gap-2 pt-2 border-t border-slate-900/15">
+              <div>
+                <label for="approval-date" class="block text-[10px] font-bold text-slate-700 uppercase">核卡日期</label>
+                <input type="date" id="approval-date" class="mt-0.5 bg-white/60 border border-slate-900/20 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 focus:outline-none focus:ring-2 focus:ring-slate-900/40" />
+              </div>
+              <div class="text-right">
+                <p class="text-[10px] font-bold text-slate-700">3 個月首刷期限</p>
+                <p id="deadline-display" class="text-sm font-extrabold text-slate-900">--</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Welcome Bonus Plan Selector -->
+          <div class="glass-panel rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-bold text-white flex items-center gap-2">
+                <i data-lucide="award" class="w-4 h-4 text-amber-400"></i>
+                選擇新戶首刷禮方案（2 選 1）
+              </h3>
+              <span class="text-[11px] text-slate-400">至 2027/03/31</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" id="plan-cash-btn" class="plan-btn text-left p-3 rounded-xl border transition-all">
+                <div class="text-xs font-bold text-amber-300">好禮 1：刷卡金</div>
+                <div class="text-base font-extrabold text-white mt-0.5">最高 NT$25,000</div>
+                <div class="text-[11px] text-slate-400 mt-1">首刷 NT$15,000 ＋ 滿額 NT$10,000</div>
+              </button>
+              <button type="button" id="plan-points-btn" class="plan-btn text-left p-3 rounded-xl border transition-all">
+                <div class="text-xs font-bold text-sky-300">好禮 2：酬賓積分</div>
+                <div class="text-base font-extrabold text-white mt-0.5">最高 60,000 點</div>
+                <div class="text-[11px] text-slate-400 mt-1">首刷 50,000 點 ＋ 滿額 10,000 點</div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Spending Tracker & Tier Status -->
+        <div class="lg:col-span-7 glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-5">
+          <div>
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h3 class="text-base font-bold text-white">首刷＆滿額禮達標追蹤</h3>
+                <p id="days-left-text" class="text-xs text-slate-400 mt-0.5">請設定核卡日期以計算剩餘天數</p>
+              </div>
+              <div id="total-unlocked-badge" class="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-slate-200">
+                已解鎖：NT$0
+              </div>
+            </div>
+
+            <!-- Stage 1 Prerequisites -->
+            <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 cursor-pointer hover:border-slate-700 transition-colors">
+                <input type="checkbox" id="chk-annual-fee" class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-800 text-amber-400 focus:ring-amber-400" />
+                <div>
+                  <div class="text-xs font-bold text-white">已繳交正卡年費 NT$36,800</div>
+                  <div class="text-[11px] text-slate-400 mt-0.5">首刷禮與滿額禮皆須完成繳交年費</div>
+                </div>
+              </label>
+              <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-900/80 border border-slate-800 cursor-pointer hover:border-slate-700 transition-colors">
+                <input type="checkbox" id="chk-first-swipe" class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-800 text-amber-400 focus:ring-amber-400" />
+                <div>
+                  <div class="text-xs font-bold text-white">完成不限金額首刷 1 筆</div>
+                  <div id="stage1-reward-desc" class="text-[11px] text-slate-400 mt-0.5">解鎖首刷禮 NT$15,000 刷卡金</div>
+                </div>
+              </label>
+            </div>
+
+            <!-- Stage 2 Progress Bar (NT$150,000) -->
+            <div class="mt-4 p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-2.5">
+              <div class="flex flex-wrap items-baseline justify-between gap-2">
+                <span class="text-xs font-bold text-slate-200">第二階段：3 個月內主附卡累積滿 NT$150,000</span>
+                <span id="spend-ratio-text" class="text-sm font-extrabold text-amber-300">NT$0 / NT$150,000</span>
+              </div>
+              <div class="w-full h-3 rounded-full bg-slate-800 overflow-hidden">
+                <div id="spend-progress-bar" class="h-full rounded-full bg-gradient-to-r from-amber-500 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+                <span id="spend-remaining-text">還差 NT$150,000 即可解鎖加碼滿額禮</span>
+                <span id="stage2-reward-desc" class="font-semibold text-slate-300">加碼禮：NT$10,000 刷卡金</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Add Spend Form -->
+          <div class="space-y-3 pt-2 border-t border-slate-800">
+            <form id="add-spend-form" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+              <input type="text" id="spend-title" placeholder="消費項目（例：機票、保費、百貨、餐飲）" required class="sm:col-span-5 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+              <div class="grid grid-cols-2 sm:contents gap-2">
+                <input type="number" id="spend-amount" min="1" step="1" placeholder="金額 (NT$)" required class="sm:col-span-3 px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+                <select id="spend-card" class="sm:col-span-2 px-2.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
+                  <option value="正卡">正卡</option>
+                  <option value="附屬卡">附屬卡</option>
+                </select>
+              </div>
+              <button type="submit" class="sm:col-span-2 px-3 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                <span>記一筆</span>
+              </button>
+            </form>
+
+            <!-- Spend History List -->
+            <div id="spend-list" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
+
+            <!-- Exclusion Warning -->
+            <div class="rounded-xl bg-slate-900/60 border border-slate-800 p-3 text-[11px] text-slate-400 flex items-start gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 text-amber-400 shrink-0 mt-0.5"></i>
+              <span>
+                <strong>首刷消費避坑提醒：</strong>年費本身（NT$36,800）、預借現金、滯納金、部分政府規費與稅款等通常不計入滿額門檻；<strong>主卡與 2 張免費附屬卡的合格消費可合併計算</strong>，詳細排除項目請以美國運通核卡簡訊與官網條款為準。
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- New Cardholder 6-Step Checklist -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="list-checks" class="w-5 h-5 text-emerald-400"></i>
+              剛核卡必做 6 件事（新手開卡任務）
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">這些權益、登錄活動與會籍不會自動生效，建議收到卡片後依序申請</p>
+          </div>
+          <span id="checklist-count-badge" class="px-3 py-1 rounded-full bg-slate-800 text-xs font-bold text-emerald-300">0 / 6 完成</span>
+        </div>
+
+        <div id="onboarding-checklist" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: 權益與限時優惠 ==================== -->
+    <section id="tab-benefits" class="tab-panel hidden space-y-5">
+      <!-- Search & Filter Bar -->
+      <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="benefit-search" placeholder="搜尋權益或限時活動（例：週五、Netflix、保費、Agoda、貴賓室...）" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <button type="button" id="reset-benefit-filter" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors shrink-0">
+            清除篩選
+          </button>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="benefit-category-pills">
+          <button type="button" data-cat="all" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-950">全部權益</button>
+          <button type="button" data-cat="campaigns" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">限時禮遇／網購／百貨</button>
+          <button type="button" data-cat="dining" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">餐飲美饌</button>
+          <button type="button" data-cat="hotel" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">飯店與會籍</button>
+          <button type="button" data-cat="flight" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">飛行與貴賓室</button>
+          <button type="button" data-cat="lifestyle" class="cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">生活、積分與保障</button>
+        </div>
+      </div>
+
+      <!-- Platinum Dining Credit Interactive Tracker -->
+      <div class="glass-panel rounded-2xl p-4 sm:p-5 border-amber-400/25">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h3 class="text-sm font-bold text-white flex items-center gap-2">
+              <i data-lucide="utensils-crossed" class="w-4 h-4 text-amber-400"></i>
+              《白金美饌‧非同凡饗》NT$10,000 刷卡金（需登錄）
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">主附卡合併計算，分上、下半年各 NT$2,500（台灣＋海外指定餐廳）</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="dining-credit-total-badge" class="px-3 py-1 rounded-full bg-amber-400/15 border border-amber-400/30 text-xs font-bold text-amber-300">
+              本年度已記錄使用：NT$0 / NT$10,000
+            </span>
+            <button type="button" id="jump-to-gdc-list-btn" class="px-3 py-1.5 rounded-full bg-rose-500/20 hover:bg-rose-500/30 border border-rose-400/40 text-xs font-bold text-rose-200 transition-colors">
+              查看白金美饌指定餐廳名單 →
+            </button>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3" id="dining-credit-quarters"></div>
+      </div>
+
+      <!-- Benefits Grid -->
+      <div id="benefits-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- ==================== TAB 3: 飯店與餐廳名單 ==================== -->
+    <section id="tab-directory" class="tab-panel hidden space-y-5">
+      <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input type="text" id="dir-search" placeholder="搜尋城市、飯店或餐廳（例：東京、京都、曼谷、台中、柏悅、屋馬、鹽之華...）" class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          </div>
+          <select id="dir-type-filter" class="px-3.5 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:outline-none focus:border-amber-400">
+            <option value="all">所有優惠類型</option>
+            <option value="overseas-dining">白金美饌 NT$10,000 刷卡金：台灣＆海外指定餐廳</option>
+            <option value="bogo-dining">餐飲：兩人同行一人免費（5折起）</option>
+            <option value="discount-dining">餐飲：精選／米其林餐廳 85~9 折</option>
+            <option value="hotel-stay">住宿：國內買一送一／升等／NT$3,300起</option>
+            <option value="overseas-hotel">海外住宿：FHR／THC 精選飯店名單</option>
+          </select>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="dir-region-pills">
+          <button type="button" data-region="all" class="region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-950">全台與海外</button>
+          <button type="button" data-region="north" class="region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">北部（雙北/桃竹）</button>
+          <button type="button" data-region="central" class="region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">中部（台中/日月潭）</button>
+          <button type="button" data-region="south" class="region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">南部（台南/高雄）</button>
+          <button type="button" data-region="east" class="region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">東部（宜蘭/台東）</button>
+          <button type="button" data-region="overseas" class="region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">海外／全球飯店</button>
+        </div>
+      </div>
+
+      <div id="overseas-tip-banner" class="hidden rounded-2xl bg-slate-900/90 border border-amber-400/30 p-4 text-xs text-slate-300 space-y-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold text-amber-300">海外飯店與《白金美饌 NT$10,000》使用指南</span>
+          <div class="flex flex-wrap gap-2">
+            <a href="https://www.americanexpress.com/zh-tw/benefits/travel/hotels/the-platinum-card/fine-hotels-and-resorts/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-200 font-semibold">FHR 官網查詢</a>
+            <a href="https://www.americanexpress.com/zh-tw/benefits/dining/the-platinum-card/" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 font-semibold">白金美饌官方完整名單</a>
+          </div>
+        </div>
+        <p class="text-[11px] text-slate-400 leading-relaxed">
+          • <strong>海外 FHR / THC 訂房</strong>：全球超過 1,800 間 FHR 與 600+ 間 THC 飯店，台灣卡須致電 <strong>0800-055-500</strong>（旅遊服務部）預訂適用房價。<br/>
+          • <strong>《白金美饌》NT$10,000 刷卡金</strong>：台灣（約 60–95 間：台北約 36、台中約 28、高雄約 13、台南約 8）與海外（16 國約 1,875–2,000+ 間）各 NT$5,000，分上/下半年各 NT$2,500；<strong>須先登錄且當場親臨餐廳刷卡（不可併入房帳、不可用外送/訂位平台）</strong>，日本餐廳須透過 <strong>Pocket Concierge</strong> 預約預付。
+        </p>
+      </div>
+
+      <div class="flex items-center justify-between text-xs text-slate-400 px-1">
+        <span id="dir-result-count">顯示 0 筆精選合作據點</span>
+        <span class="hidden sm:inline">實際適用餐廳與排除日期（如國定假日）依官網預約頁為準</span>
+      </div>
+
+      <div id="directory-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+
+    <!-- ==================== TAB 3.5: 貴賓室＆停車地圖 ==================== -->
+    <section id="tab-map" class="tab-panel hidden space-y-4">
+      <div class="glass-panel rounded-2xl p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-base font-bold text-white flex items-center gap-2">
+              <i data-lucide="map" class="w-4 h-4 text-amber-400"></i>
+              機場貴賓室 ＆ 外圍免費停車互動地圖
+            </h3>
+            <p class="text-xs text-slate-400 mt-0.5">點擊地標或下方卡片即可定位，快速確認航廈位置、電話與入場/停車規定</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" id="map-focus-tw" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-amber-200 transition-colors">聚焦台灣（停車＋機場）</button>
+            <button type="button" id="map-focus-asia" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-sky-200 transition-colors">聚焦亞洲熱門貴賓室</button>
+            <button type="button" id="map-focus-global" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-emerald-200 transition-colors">看全球（歐美澳中東）</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2" id="map-filter-pills">
+          <button type="button" data-map-cat="all" class="map-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-amber-400 text-slate-950">全部點位</button>
+          <button type="button" data-map-cat="parking" class="map-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">外圍免費停車（桃園/台中/高雄）</button>
+          <button type="button" data-map-cat="lounge" class="map-pill px-3.5 py-1.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-300 hover:bg-slate-700">機場貴賓室（Centurion/環亞/PP）</button>
+        </div>
+      </div>
+
+      <!-- Leaflet Map Container (explicit pixel height) -->
+      <div id="amex-map" class="w-full rounded-2xl overflow-hidden border border-slate-700/80 shadow-2xl z-10" style="height: 400px;"></div>
+
+      <!-- Clickable Location Cards -->
+      <div id="map-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5"></div>
+    </section>
+
+    <!-- ==================== TAB 4: 回本試算 ==================== -->
+    <section id="tab-calculator" class="tab-panel hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Sliders -->
+        <div class="lg:col-span-6 glass-panel rounded-2xl p-4 sm:p-5 space-y-5">
+          <div>
+            <h3 class="text-base font-bold text-white">年費 NT$36,800 實質回本試算</h3>
+            <p class="text-xs text-slate-400 mt-0.5">調整你一年預計使用的頻率，評估是否輕鬆回本</p>
+          </div>
+
+          <div class="space-y-4">
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1.5">
+                <span class="text-slate-200">首刷優惠價值（第一年限定）</span>
+                <span id="calc-welcome-val" class="text-amber-300">NT$25,000</span>
+              </div>
+              <select id="calc-welcome-select" class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white focus:outline-none focus:border-amber-400">
+                <option value="25000">刷卡金滿額拿滿（NT$25,000）</option>
+                <option value="15000">僅拿首刷禮刷卡金（NT$15,000）</option>
+                <option value="30000">60,000 積分轉哩程估值（約 NT$30,000）</option>
+                <option value="0">續卡年度 / 不計入首刷禮（NT$0）</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-200">白金美饌指定餐廳刷卡金（上限 NT$10,000）</span>
+                <span id="calc-dining-credit-val" class="text-amber-300">NT$5,000</span>
+              </div>
+              <input type="range" id="calc-dining-credit" min="0" max="10000" step="500" value="5000" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-200">五星飯店二人同行一人免費（次/年，每次省 NT$2,000）</span>
+                <span id="calc-bogo-val" class="text-amber-300">6 次 (NT$12,000)</span>
+              </div>
+              <input type="range" id="calc-bogo" min="0" max="24" step="1" value="6" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-200">免費國際機場接或送機（次/年，每次估值 NT$1,200）</span>
+                <span id="calc-limo-val" class="text-amber-300">2 次 (NT$2,400)</span>
+              </div>
+              <input type="range" id="calc-limo" min="0" max="4" step="1" value="2" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-200">全球機場貴賓室使用人次（次/年，每次估值 NT$900）</span>
+                <span id="calc-lounge-val" class="text-amber-300">4 次 (NT$3,600)</span>
+              </div>
+              <input type="range" id="calc-lounge" min="0" max="20" step="1" value="4" class="w-full" />
+            </div>
+
+            <div>
+              <div class="flex justify-between text-xs font-semibold mb-1">
+                <span class="text-slate-200">住宿買一送一 / 3300專案 / 海外 FHR / 週五趣省下金額</span>
+                <span id="calc-hotel-val" class="text-amber-300">NT$8,000</span>
+              </div>
+              <input type="range" id="calc-hotel" min="0" max="40000" step="1000" value="8000" class="w-full" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary + Chart -->
+        <div class="lg:col-span-6 space-y-4">
+          <div class="grid grid-cols-3 gap-2.5 sm:gap-3">
+            <div class="glass-panel rounded-2xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-[11px] text-slate-400">預估總價值</div>
+              <div id="calc-total-benefit" class="text-base sm:text-xl font-extrabold text-white mt-1">NT$56,000</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-[11px] text-slate-400">扣除年費淨值</div>
+              <div id="calc-net-value" class="text-base sm:text-xl font-extrabold text-emerald-400 mt-1">+NT$19,200</div>
+            </div>
+            <div class="glass-panel rounded-2xl p-3 sm:p-4">
+              <div class="text-[10px] sm:text-[11px] text-slate-400">年費回本率</div>
+              <div id="calc-roi-pct" class="text-base sm:text-xl font-extrabold text-amber-300 mt-1">152%</div>
+            </div>
+          </div>
+
+          <div class="glass-panel rounded-2xl p-4 sm:p-5">
+            <h4 class="text-sm font-bold text-white mb-3">各項權益價值貢獻佔比</h4>
+            <div class="relative h-72">
+              <canvas id="roiChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Backup & Restore Modal -->
+  <div id="backup-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4">
+    <div class="glass-panel rounded-2xl max-w-md w-full p-5 space-y-4 border border-slate-700 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <i data-lucide="hard-drive-download" class="w-4 h-4 text-amber-400"></i>
+          進度記憶與備份還原
+        </h3>
+        <button type="button" id="close-backup-modal-btn" class="text-slate-400 hover:text-white p-1" aria-label="關閉視窗">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        在預覽視窗中重新開啟時，暫存紀錄可能會重置。你可以複製下方的<strong>「進度代碼」</strong>存在記事本／LINE Keep，或匯出成備份檔；若將此網頁存成 <code class="text-amber-300">.html</code> 在手機瀏覽器打開，系統就會自動永久記憶。
+      </p>
+
+      <div class="space-y-2">
+        <label for="backup-code-box" class="block text-xs font-bold text-slate-200">你的進度代碼（複製保存，下次貼上即可還原）</label>
+        <textarea id="backup-code-box" rows="3" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-[11px] font-mono text-amber-200 focus:outline-none focus:border-amber-400" placeholder="貼上先前保存的進度代碼..."></textarea>
+        <div class="grid grid-cols-2 gap-2">
+          <button type="button" id="copy-code-btn" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+            <span>複製目前進度代碼</span>
+          </button>
+          <button type="button" id="restore-code-btn" class="px-3 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/40 text-emerald-200 font-bold text-xs transition-colors flex items-center justify-center gap-1.5">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+            <span>貼上代碼還原</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="pt-3 border-t border-slate-800 grid grid-cols-2 gap-2">
+        <button type="button" id="export-json-btn" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors flex items-center justify-center gap-1.5">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>下載 JSON 備份</span>
+        </button>
+        <label class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 transition-colors flex items-center justify-center gap-1.5 cursor-pointer">
+          <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+          <span>匯入 JSON 備份</span>
+          <input type="file" id="import-json-input" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+
+  <footer class="border-t border-slate-800/80 py-4 text-center text-[11px] text-slate-500 px-4">
+    本工具整理自台灣美國運通 2026 年公開權益與限時禮遇資訊，實際資格、登錄時間、餐廳適用日期與消費排除項目請以
+    <a href="https://www.americanexpress.com/zh-tw/benefits/the-platinum-card/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">台灣美國運通簽帳白金卡專屬網站</a>、
+    <a href="https://www.americanexpress.com/zh-tw/benefits/campaigns/" target="_blank" rel="noopener noreferrer" class="text-amber-300 hover:underline">美國運通限時禮遇</a>
+    及客服專線 0800-711-588 為準。
+  </footer>
+
+  <script>
+    const ONBOARDING_TASKS = [
+      { id: 't1', title: '收到實體金屬卡並完成線上開卡', desc: '下載「美國運通行動帳戶」APP，綁定帳戶隨時追蹤消費累積進度與啟用卡片控管。' },
+      { id: 't2', title: '核卡 7–14 個工作天後登錄《白金美饌》與《週五購物趣》', desc: '《白金美饌》2026 下半年（至 12/31）台灣與海外指定餐廳各享 NT$2,500；《週五購物趣》登錄後每週五 momo/PChome 等滿 NT$2,000 回 NT$100。' },
+      { id: 't3', title: '申請 2 張免費附屬卡（年費內含）', desc: '附屬卡免額外年費，且主附卡消費合併計入 NT$150,000 首刷滿額門檻，附屬卡也能拿酒店金卡與 Priority Pass。' },
+      { id: 't4', title: '線上申請 Priority Pass™ 貴賓室會籍', desc: '需提前 14 個工作天線上申請，主卡與最多 2 位附屬卡皆可免費持有（出國前務必提早辦好）。' },
+      { id: 't5', title: '線上申請三大國際酒店集團 VIP 會籍', desc: '免累積房晚直升萬豪旅享家（Marriott Bonvoy）金卡、希爾頓（Hilton Honors）金會籍、麗笙（Radisson）尊榮會籍。' },
+      { id: 't6', title: '登錄串流影音回饋＆壽險保費 50% 積分加碼', desc: '訂閱 Netflix/Spotify 每月最高回饋 NT$200；若有壽險保費（10 家指定壽險單筆滿 2 萬）先登錄可多拿 50% 積分。' }
+    ];
+
+    const BENEFITS_DATA = [
+      { id: 'b13', category: 'campaigns', badge: '需登錄・12/31截止', title: '週五購物趣 Happy Friday（最高 5% 刷卡金）', highlight: '2026/01/12–12/31 每週五指定通路單筆滿 NT$2,000 回饋 NT$100', details: ['指定通路：momo 購物網、PChome 線上購物、博客來線上購物、康達盛通生活、指定 Mia C\'bon（不含中友/義享等部分門市）、GREEN & SAFE、美福食集（內湖/烏日門市）。', '請以主卡身分至官網登錄（主附卡合併計算），登錄後的週五消費才計算。'], link: 'https://www.americanexpress.com/zh-tw/benefits/annual/rcp-platinum/reward.friday.html' },
+      { id: 'b14', category: 'campaigns', badge: '需登錄・每月最高$200', title: '串流影音娛樂現金回饋（Netflix / Spotify）', highlight: '至 2026/12/31 單一平台每月現金回饋 NT$100，兩平台合計最高 NT$200/月', details: ['須於活動網站登錄成功，並以新台幣結帳訂閱 Netflix、Spotify 指定月費方案。'], link: 'https://www.americanexpress.com/zh-tw/benefits/annual/rcp-platinum/reward.html' },
+      { id: 'b15', category: 'campaigns', badge: '需登錄・2026/12/31截止', title: '2026 人壽保險保費 50% 積分加碼', highlight: '2026/04/01–12/31 單筆保費滿 NT$20,000 最高享額外 50% 積分（上限 2,000 分）', details: ['適用全球、玉山、國泰、南山、富邦、台灣人壽、新光、保誠、第一金、法國巴黎等 10 家壽險。', '相當於每 NT$20 累積 1 積分，主附卡合併計算上限額外 2,000 分（需先登錄）。'], link: 'https://www.americanexpress.com/zh-tw/benefits/campaigns/life/' },
+      { id: 'b16', category: 'campaigns', badge: '專屬連結訂房', title: 'Hotels.com / Expedia 8% 折扣 ＆ Agoda 6% 折扣', highlight: '2026/01/01–12/31 透過美國運通專屬活動頁訂房立享折扣', details: ['Hotels.com 專屬活動網站輸入代碼 AMEX8 享 92 折；Expedia 享 92 折；Agoda 享 94 折。', '注意：必須從「美國運通專屬活動網頁」進入預訂，直接開 APP 或一般官網下訂不適用。'], link: 'https://www.americanexpress.com/zh-tw/benefits/campaigns/' },
+      { id: 'b17', category: 'campaigns', badge: '免登錄・到2027/7/15', title: '在地好店 Shop Small 滿額現折', highlight: '2026/07/16–2027/07/15 指定特約好店消費現折（如餐飲滿 NT$488 折 NT$50）', details: ['免登錄，結帳前主動告知店家使用美國運通「在地好店」優惠並以實體卡刷卡（QR Code 支付不適用）。'], link: 'https://www.americanexpress.com/zh-tw/benefits/campaigns/' },
+      { id: 'b18', category: 'campaigns', badge: '2026年12月檔期', title: '百貨購物滿額禮＆奢華優悅禮讚（12 月最新）', highlight: 'SOGO 天母館、BELLAVITA 聖誕、高雄漢神週年慶＆單筆大額加碼積分', details: ['SOGO 天母館（12/02–12/13）最高送 5,500 元商品券；BELLAVITA（12/07–12/27）最高送 9,000 元酬賓券；高雄漢神週年慶最高送 20,000 元商品券。', '奢華優悅禮讚（至 12/31，需登錄）：指定精品百貨／鐘錶單筆滿 NT$120 萬贈 10,000 積分、滿 NT$300 萬贈 35,000 積分。'], link: 'https://www.americanexpress.com/zh-tw/benefits/campaigns/retail/' },
+      { id: 'b19', category: 'campaigns', badge: '12/31截止', title: 'Apple 新品 6 折積分兌換 ＆ Explore Asia 海外禮遇', highlight: 'Apple 指定新品積分 6 折（至 12/31）＋ 東京/神戶等 Explore Asia 專屬優惠', details: ['「會員酬賓」計劃 Apple 指定新品限時 6 折積分兌換（2026/10/15–12/31，不含長榮聯名卡）。', 'Explore Asia：包含日本東京、神戶等海外購物與餐飲限時禮遇；另有 Maserati 購車滿額最高贈 100,000 積分（至 12/31）。'], link: 'https://www.americanexpress.com/zh-tw/benefits/campaigns/explore-asia/' },
+      { id: 'b1', category: 'dining', badge: '需事先登錄', title: '白金美饌‧非同凡饗（最高 NT$10,000 刷卡金）', highlight: '全台 60+ 指定餐廳 NT$5,000 ＋ 海外 2,000+ 指定餐廳 NT$5,000', details: ['回饋分上半年（1/1–6/30）與下半年（7/1–12/31），台灣與海外每半年各最高 NT$2,500。', '主卡與附屬卡消費合併計算，新核卡主卡需於核卡 7–14 個工作天後開放登錄。', '注意：僅適用美國運通簽帳白金卡（大白），長榮簽帳白金卡不適用。'], link: 'https://www.americanexpress.com/zh-tw/benefits/dining/the-platinum-card/' },
+      { id: 'b2', category: 'dining', badge: '高回本主力', title: '全台五星飯店「二人以上同行一人免費」', highlight: '不分平假日，全台近 40 家五星飯店指定餐廳…7038 tokens truncated…', note: '重要規則：日本名單常需透過「Pocket Concierge」以已登錄之簽帳白金卡預訂並預付餐費；出發前請先至官網海外名單確認當期適用店家。' }
+    ];
+
+    const MAP_LOCATIONS = [
+      // 外圍免費停車（台灣 4 大合作場站）
+      {
+        id: 'p1',
+        cat: 'parking',
+        lat: 25.0605,
+        lng: 121.2130,
+        title: '桃園機場｜日月亭平安停車場',
+        badge: '外圍免費停車・不限次數天數',
+        address: '桃園市大園區平安路157號',
+        hours: '24 小時免費接駁車（往返 T1/T2）',
+        phone: '(03)386-7761',
+        rule: '停車 3 日以上可於使用日 2–20 天前線上預約；進場與取車須出示實體簽帳白金卡、身分證件及當日登機證。'
+      },
+      {
+        id: 'p2',
+        cat: 'parking',
+        lat: 25.0598,
+        lng: 121.2122,
+        title: '桃園機場｜星威停車場',
+        badge: '外圍免費停車・不限次數天數',
+        address: '桃園市大園區平安路166號',
+        hours: '24 小時（現場依序排隊入場，停滿為止）',
+        phone: '(03)386-6777',
+        rule: '免事先預約，現場出示有效簽帳白金卡實體卡、身分證件及當日登機證，享免費接駁至桃園機場航廈。'
+      },
+      {
+        id: 'p3',
+        cat: 'parking',
+        lat: 24.2595,
+        lng: 120.6185,
+        title: '台中機場｜日月亭沙鹿中航二站',
+        badge: '台中外圍免費停車',
+        address: '台中市沙鹿區西勢里中航路一段281號後面空地',
+        hours: '08:00–23:00（非營業時間致電 (04)2615-4216 遠端開閘門）',
+        phone: '(04)2656-3102',
+        rule: '台中國際機場出國停車專屬場站，全年不限次數、不限天數免費停車；須攜帶實體卡與登機證。'
+      },
+      {
+        id: 'p4',
+        cat: 'parking',
+        lat: 22.5825,
+        lng: 120.3268,
+        title: '高雄小港機場｜大鵬國際停車場',
+        badge: '高雄外圍免費停車',
+        address: '高雄市前鎮區翠亨南路230號（大程滿場後開放或依現場指引）',
+        hours: '配合航班至最後一班班機',
+        phone: '(07)841-1385',
+        rule: '高雄小港機場外圍免費停車合作場站，全年不限次數天數，須出示實體卡、證件與當日登機證。'
+      },
+      // 機場貴賓室（台灣＋亞洲熱門）
+      {
+        id: 'l1',
+        cat: 'lounge',
+        lat: 25.0777,
+        lng: 121.2330,
+        title: '桃園機場 (TPE)｜環亞貴賓室 ＆ Priority Pass',
+        badge: 'T1 C區/D區(24H) ・ T2 A區/A1區',
+        address: '桃園國際機場 第一、第二航廈 4F 出境管制區',
+        hours: 'T1 D區 24H｜T1 C區 05:00-21:00｜T2 A/A1區 05:00-23:00',
+        phone: '機場貴賓室服務',
+        rule: '環亞（Plaza Premium）限主卡本人出示實體卡＋當日登機證免費使用；Priority Pass 主卡＋2 附屬卡皆可免費（需提前 14 工作天申請）。'
+      },
+      {
+        id: 'l2',
+        cat: 'lounge',
+        lat: 24.2647,
+        lng: 120.6206,
+        title: '台中國際機場 (RMQ)',
+        badge: '中部國際線出發機場',
+        address: '台中市沙鹿區中航路一段168號',
+        hours: '依國際線航班時刻',
+        phone: '(04)2615-5000',
+        rule: '緊鄰合作外圍「日月亭沙鹿中航二站」停車場；貴賓室依當期 Priority Pass 合作公告為準。'
+      },
+      {
+        id: 'l3',
+        cat: 'lounge',
+        lat: 22.5771,
+        lng: 120.3500,
+        title: '高雄小港機場 (KHH)｜Priority Pass 貴賓室',
+        badge: '南台灣國際線貴賓室',
+        address: '高雄市小港區中山四路2號 國際航廈',
+        hours: '配合國際線出發航班',
+        phone: '(07)805-7630',
+        rule: '主卡與 2 張免費附屬卡可憑事先申請之 Priority Pass 會員卡＋當日登機證免費進入本人。'
+      },
+      {
+        id: 'l4',
+        cat: 'lounge',
+        lat: 22.3089,
+        lng: 113.9147,
+        title: '香港機場 (HKG)｜The Centurion® Lounge',
+        badge: '美國運通自營貴賓室＋環亞＋PP',
+        address: '香港國際機場 第一航廈 60 號登機門附近',
+        hours: '依機場官網公告（通常清晨至深夜）',
+        phone: 'Global Lounge Collection',
+        rule: '台灣簽帳白金卡主卡及附屬卡皆可免費使用，出示實體卡＋當日登機證，可免費攜伴同行（依最新規範可攜伴 1 名同航班旅客）。'
+      },
+      {
+        id: 'l5',
+        cat: 'lounge',
+        lat: 35.5533,
+        lng: 139.7811,
+        title: '東京羽田機場 (HND)｜The Centurion® Lounge',
+        badge: '現做壽司・尾崎牛・淋浴間',
+        address: '東京羽田機場 第三航廈（國際線）4F 114 號登機門附近',
+        hours: '08:00–22:00',
+        phone: 'Global Lounge Collection',
+        rule: '台灣簽帳白金卡主附卡均免費（須出示實體卡＋護照＋登機證，起飛前 3 小時內入場），每次最多免費攜伴 1 名同航班旅客。'
+      },
+      {
+        id: 'l6',
+        cat: 'lounge',
+        lat: 35.7640,
+        lng: 140.3920,
+        title: '東京成田機場 (NRT)｜Priority Pass 合作貴賓室',
+        badge: '東京國際線熱門機場',
+        address: '千葉縣成田市成田國際機場 T1 / T2 / T3',
+        hours: '依各航廈合作貴賓室公告',
+        phone: 'Priority Pass',
+        rule: '成田無 Centurion 自營室，請使用已申請之 Priority Pass 會員卡（主卡＋2 張附屬卡免費）進入指定合作貴賓室。'
+      },
+      {
+        id: 'l7',
+        cat: 'lounge',
+        lat: 1.3500,
+        lng: 103.9940,
+        title: '新加坡樟宜機場 (SIN)｜環亞 ＆ Priority Pass',
+        badge: 'T1 / T2 / T3 / T4 多間貴賓室',
+        address: 'Singapore Changi Airport',
+        hours: '多數 24 小時營業',
+        phone: 'Global Lounge Collection',
+        rule: '主卡可用實體卡進環亞貴賓室，或持 Priority Pass（主附卡皆可）進 SATS / Marhaba / Blossom 等多間貴賓室。'
+      },
+      {
+        id: 'l8',
+        cat: 'lounge',
+        lat: 13.6810,
+        lng: 100.7470,
+        title: '曼谷素萬那普機場 (BKK)｜環亞 ＆ Miracle / Coral',
+        badge: '泰國曼谷國際線貴賓室群',
+        address: 'Suvarnabhumi Airport, Bangkok',
+        hours: '24 小時營業',
+        phone: 'Global Lounge Collection',
+        rule: '憑 Priority Pass（主附卡）或實體大白（環亞指定點）可自由選擇 Miracle / Coral / Plaza Premium 貴賓室。'
+      },
+      {
+        id: 'l9',
+        cat: 'lounge',
+        lat: 37.4690,
+        lng: 126.4500,
+        title: '首爾仁川機場 (ICN)｜Matina / Sky Hub (PP)',
+        badge: '韓國首爾 T1 / T2 貴賓室',
+        address: 'Incheon International Airport',
+        hours: '07:00–22:00（部分 24H）',
+        phone: 'Priority Pass',
+        rule: '仁川機場多家知名餐廳級貴賓室（Matina、Sky Hub）支援 Priority Pass 免費入場。'
+      },
+      {
+        id: 'l10',
+        cat: 'lounge',
+        lat: 34.4319,
+        lng: 135.2303,
+        title: '大阪關西機場 (KIX)｜Priority Pass 貴賓室',
+        badge: '日本關西國際機場',
+        address: 'Kansai International Airport, Osaka',
+        hours: '依各航廈合作貴賓室公告',
+        phone: 'Priority Pass',
+        rule: '可持事先申請的 Priority Pass 會員卡（主卡＋2 張附屬卡免費）＋當日登機證使用指定合作貴賓室。'
+      },
+      {
+        id: 'l11',
+        cat: 'lounge',
+        lat: 51.4707,
+        lng: -0.4599,
+        title: '倫敦希斯洛機場 (LHR)｜The Centurion® Lounge',
+        badge: '歐洲指標｜自營＋環亞＋PP',
+        address: 'London Heathrow Airport Terminal 3（近登機區）',
+        hours: '依官網每日公告（約清晨至晚間）',
+        phone: 'Global Lounge Collection',
+        rule: '英國倫敦自營 Centurion Lounge，主附卡出示實體卡＋護照＋登機證免費入場；另有 T2/T4/T5 環亞與 Priority Pass。'
+      },
+      {
+        id: 'l12',
+        cat: 'lounge',
+        lat: 49.0078,
+        lng: 2.5550,
+        title: '巴黎戴高樂機場 (CDG)｜Priority Pass 合作貴賓室',
+        badge: '法國巴黎國際線樞紐',
+        address: 'Paris Charles de Gaulle Airport',
+        hours: '依各航廈貴賓室公告',
+        phone: 'Priority Pass',
+        rule: '出國歐洲旅遊回程必備，憑 Priority Pass 會員卡（主附卡）免費使用指定合作貴賓室。'
+      },
+      {
+        id: 'l13',
+        cat: 'lounge',
+        lat: 25.2528,
+        lng: 55.3644,
+        title: '杜拜國際機場 (DXB)｜Marhaba / 環亞 / PP',
+        badge: '中東歐亞轉機樞紐（24H）',
+        address: 'Dubai International Airport T1 / T3',
+        hours: '多數 24 小時營業',
+        phone: 'Global Lounge Collection',
+        rule: '轉機神站！主卡可使用環亞貴賓室，或持 Priority Pass 免費進入 Marhaba Lounge 等多間 24 小時貴賓室。'
+      },
+      {
+        id: 'l14',
+        cat: 'lounge',
+        lat: 40.6399,
+        lng: -73.7787,
+        title: '紐約甘迺迪機場 (JFK)｜The Centurion® Lounge',
+        badge: '美東旗艦｜T4 兩層樓自營＋達美',
+        address: 'John F. Kennedy International Airport Terminal 4',
+        hours: '依官網每日公告',
+        phone: 'Global Lounge Collection',
+        rule: '含特色酒吧與淋浴間；主附卡搭達美航空非 E 艙也可進 Delta Sky Club，T1/T4 亦有多間 PP 貴賓室。'
+      },
+      {
+        id: 'l15',
+        cat: 'lounge',
+        lat: 33.9300,
+        lng: -118.4000,
+        title: '洛杉磯機場 (LAX)｜The Centurion® Lounge',
+        badge: '美西旗艦｜Tom Bradley 國際航廈',
+        address: 'Los Angeles International Airport (TBIT)',
+        hours: '依官網每日公告',
+        phone: 'Global Lounge Collection',
+        rule: '從台灣飛美西最常使用的據點！主附卡出示實體卡＋登機證即可進入，搭達美航空亦可使用 Delta Sky Club。'
+      },
+      {
+        id: 'l16',
+        cat: 'lounge',
+        lat: 37.6218,
+        lng: -122.3791,
+        title: '舊金山機場 (SFO)｜The Centurion® Lounge',
+        badge: '美西｜Terminal 3 自營貴賓室',
+        address: 'San Francisco International Airport Terminal 3',
+        hours: '依官網每日公告',
+        phone: 'Global Lounge Collection',
+        rule: '主附卡出示實體卡＋登機證免費入場；國際航廈另有 Priority Pass 合作貴賓室可用。'
+      },
+      {
+        id: 'l17',
+        cat: 'lounge',
+        lat: -37.7281,
+        lng: 144.9020,
+        title: '墨爾本機場 (MEL)｜The Centurion® Lounge',
+        badge: '澳洲｜T2 國際航廈自營貴賓室',
+        address: 'Melbourne Airport Terminal 2',
+        hours: '依官網每日公告',
+        phone: 'Global Lounge Collection',
+        rule: '澳洲線亮點！主附卡出示實體卡＋當日國際線登機證即可免費使用墨爾本 Centurion 自營貴賓室與環亞／PP。'
+      }
+    ];
+
+    let mapCatFilter = 'all';
+    let amexMap = null;
+    let mapMarkers = {};
+
+    const STORAGE_KEY = 'amex_plat_tw_2026_state_v2';
+    const DEFAULT_STATE = {
+      activeTab: 'welcome',
+      approvalDate: '2026-12-01',
+      welcomePlan: 'cash',
+      paidAnnualFee: false,
+      firstSwipeDone: false,
+      spends: [],
+      checklist: {},
+      diningCredits: { twH1: 0, twH2: 0, osH1: 0, osH2: 0 }
+    };
+
+    let state = loadState();
+    let benefitCatFilter = 'all';
+    let dirRegionFilter = 'all';
+    let roiChartInstance = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return structuredClone(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          diningCredits: { ...DEFAULT_STATE.diningCredits, ...(parsed.diningCredits || {}) },
+          checklist: { ...(parsed.checklist || {}) },
+          spends: Array.isArray(parsed.spends) ? parsed.spends : []
+        };
+      } catch (e) {
+        return structuredClone(DEFAULT_STATE);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      el.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        el.classList.remove('translate-y-2', 'opacity-0');
+      });
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => el.classList.add('hidden'), 300);
+      }, 2200);
+    }
+
+    function formatNT(num) {
+      return 'NT$' + Number(num || 0).toLocaleString('zh-TW');
+    }
+
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+      saveState();
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      const targetPanel = document.getElementById('tab-' + tabName);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.classList.toggle('border-amber-400', isActive);
+        btn.classList.toggle('text-amber-300', isActive);
+        btn.classList.toggle('font-semibold', isActive);
+        btn.classList.toggle('border-transparent', !isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('font-medium', !isActive);
+      });
+      if (tabName === 'calculator') renderCalculator();
+      if (tabName === 'map') {
+        setTimeout(() => {
+          initOrRefreshMap();
+        }, 60);
+      }
+    }
+
+    function renderWelcome() {
+      const dateInput = document.getElementById('approval-date');
+      dateInput.value = state.approvalDate;
+      const appDate = new Date(state.approvalDate + 'T00:00:00');
+      if (!isNaN(appDate.getTime())) {
+        const deadline = new Date(appDate);
+        deadline.setMonth(deadline.getMonth() + 3);
+        document.getElementById('deadline-display').textContent = `${deadline.getFullYear()}/${String(deadline.getMonth() + 1).padStart(2, '0')}/${String(deadline.getDate()).padStart(2, '0')}`;
+        const today = new Date('2026-12-07T00:00:00');
+        const diffDays = Math.ceil((deadline - today) / (1000 * 60 * 60 * 24));
+        const daysText = document.getElementById('days-left-text');
+        if (diffDays > 0) daysText.innerHTML = `距離 3 個月滿額期限還有 <strong class="text-amber-300">${diffDays} 天</strong>（主附卡合併計算）`;
+        else if (diffDays === 0) daysText.innerHTML = `<strong class="text-rose-400">今天是首刷 3 個月最後截止日！</strong>`;
+        else daysText.innerHTML = `<span class="text-rose-400">已超過預設 3 個月期限 ${Math.abs(diffDays)} 天</span>`;
+      }
+
+      const isCash = state.welcomePlan === 'cash';
+      document.getElementById('plan-cash-btn').className = `plan-btn text-left p-3 rounded-xl border transition-all ${isCash ? 'bg-amber-400/15 border-amber-400 shadow-lg' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'}`;
+      document.getElementById('plan-points-btn').className = `plan-btn text-left p-3 rounded-xl border transition-all ${!isCash ? 'bg-sky-400/15 border-sky-400 shadow-lg' : 'bg-slate-900/60 border-slate-800 hover:border-slate-700'}`;
+      document.getElementById('chk-annual-fee').checked = state.paidAnnualFee;
+      document.getElementById('chk-first-swipe').checked = state.firstSwipeDone;
+      document.getElementById('stage1-reward-desc').textContent = isCash ? '解鎖首刷禮 NT$15,000 刷卡金' : '解鎖首刷禮 50,000 會員酬賓積分';
+      document.getElementById('stage2-reward-desc').textContent = isCash ? '滿額禮：加碼 NT$10,000 刷卡金' : '滿額禮：加碼 10,000 會員酬賓積分';
+
+      const totalSpend = state.spends.reduce((acc, s) => acc + Number(s.amount || 0), 0);
+      const target = 150000;
+      const pct = Math.min(100, Math.round((totalSpend / target) * 100));
+      const remaining = Math.max(0, target - totalSpend);
+      document.getElementById('spend-ratio-text').textContent = `${formatNT(totalSpend)} / ${formatNT(target)}`;
+      document.getElementById('spend-progress-bar').style.width = `${pct}%`;
+      document.getElementById('header-progress-pct').textContent = `${pct}%`;
+      document.getElementById('spend-remaining-text').innerHTML = remaining === 0 ? `<strong class="text-emerald-400">已達成 NT$150,000 消費門檻！</strong>` : `還差 ${formatNT(remaining)} 即可解鎖加碼滿額禮`;
+
+      const stage1Unlocked = state.paidAnnualFee && state.firstSwipeDone;
+      const stage2Unlocked = state.paidAnnualFee && totalSpend >= target;
+      const badge = document.getElementById('total-unlocked-badge');
+      badge.textContent = isCash ? `已解鎖：${formatNT((stage1Unlocked ? 15000 : 0) + (stage2Unlocked ? 10000 : 0))}` : `已解鎖：${((stage1Unlocked ? 50000 : 0) + (stage2Unlocked ? 10000 : 0)).toLocaleString('zh-TW')} 積分`;
+      badge.className = `px-3 py-1.5 rounded-xl border text-xs font-bold ${stage1Unlocked ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-300' : 'bg-slate-800 border-slate-700 text-slate-300'}`;
+
+      const listEl = document.getElementById('spend-list');
+      listEl.innerHTML = state.spends.length === 0
+        ? `<div class="text-center py-4 text-xs text-slate-500 border border-dashed border-slate-800 rounded-xl">尚未記錄消費，新增第一筆合格消費來追蹤 NT$150,000 門檻吧！</div>`
+        : state.spends.map(item => `
+          <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-900/90 border border-slate-800/80 text-xs">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-[10px] font-semibold text-slate-300 shrink-0">${escapeHtml(item.card)}</span>
+              <span class="text-slate-200 truncate">${escapeHtml(item.title)}</span>
+            </div>
+            <div class="flex items-center gap-2.5 shrink-0">
+              <span class="font-bold text-amber-300">${formatNT(item.amount)}</span>
+              <button type="button" data-del-spend="${item.id}" class="text-slate-500 hover:text-rose-400 transition-colors" aria-label="刪除紀錄"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+            </div>
+          </div>`).join('');
+
+      let doneCount = 0;
+      document.getElementById('onboarding-checklist').innerHTML = ONBOARDING_TASKS.map((task, idx) => {
+        const checked = !!state.checklist[task.id];
+        if (checked) doneCount++;
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border transition-all cursor-pointer ${checked ? 'bg-emerald-500/10 border-emerald-500/35' : 'bg-slate-900/70 border-slate-800 hover:border-slate-700'}">
+            <input type="checkbox" data-task-id="${task.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded border-slate-600 bg-slate-800 text-emerald-400 focus:ring-emerald-400" />
+            <div>
+              <div class="text-xs font-bold ${checked ? 'text-emerald-200 line-through' : 'text-white'}">${idx + 1}. ${escapeHtml(task.title)}</div>
+              <div class="text-[11px] text-slate-400 mt-1 leading-relaxed">${escapeHtml(task.desc)}</div>
+            </div>
+          </label>`;
+      }).join('');
+      document.getElementById('checklist-count-badge').textContent = `${doneCount} / ${ONBOARDING_TASKS.length} 完成`;
+      lucide.createIcons();
+    }
+
+    function renderBenefits() {
+      const q = (document.getElementById('benefit-search').value || '').trim().toLowerCase();
+      const quarters = [
+        { key: 'twH1', label: '2026 上半年・台灣餐廳', period: '1/1 – 6/30 (上限 NT$2,500)' },
+        { key: 'twH2', label: '2026 下半年・台灣餐廳', period: '7/1 – 12/31 (即將到期！)' },
+        { key: 'osH1', label: '2026 上半年・海外餐廳', period: '1/1 – 6/30 (上限 NT$2,500)' },
+        { key: 'osH2', label: '2026 下半年・海外餐廳', period: '7/1 – 12/31 (即將到期！)' }
+      ];
+      let totalUsed = 0;
+      document.getElementById('dining-credit-quarters').innerHTML = quarters.map(item => {
+        const val = Number(state.diningCredits[item.key] || 0);
+        totalUsed += val;
+        const isDone = val >= 2500;
+        return `
+          <div class="p-3 rounded-xl bg-slate-900/90 border ${isDone ? 'border-emerald-500/40' : 'border-slate-800'} space-y-2">
+            <div class="text-xs font-bold text-white">${item.label}</div>
+            <div class="text-[11px] text-slate-400">${item.period}</div>
+            <div class="flex items-center justify-between gap-2 pt-1">
+              <span class="text-xs font-extrabold ${isDone ? 'text-emerald-400' : 'text-amber-300'}">${formatNT(val)} / NT$2,500</span>
+              <button type="button" data-toggle-credit="${item.key}" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold ${isDone ? 'bg-emerald-500/20 text-emerald-300' : 'bg-slate-800 hover:bg-slate-700 text-slate-200'}">${isDone ? '已吃滿' : '標記已用滿'}</button>
+            </div>
+          </div>`;
+      }).join('');
+      document.getElementById('dining-credit-total-badge').textContent = `本年度已記錄使用：${formatNT(totalUsed)} / NT$10,000`;
+
+      const filtered = BENEFITS_DATA.filter(b => {
+        const matchCat = benefitCatFilter === 'all' || b.category === benefitCatFilter;
+        const text = (b.title + b.highlight + b.details.join(' ') + b.badge).toLowerCase();
+        return matchCat && (!q || text.includes(q));
+      });
+      const grid = document.getElementById('benefits-grid');
+      grid.innerHTML = filtered.length === 0
+        ? `<div class="md:col-span-2 text-center py-10 text-sm text-slate-400 glass-panel rounded-2xl">找不到符合「${escapeHtml(q)}」的權益項目，請試試其他關鍵字。</div>`
+        : filtered.map(b => `
+          <article class="glass-panel rounded-2xl p-5 flex flex-col justify-between space-y-4 hover:border-slate-600/80 transition-colors">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full bg-amber-400/15 border border-amber-400/30 text-[11px] font-bold text-amber-300">${escapeHtml(b.badge)}</span>
+                <span class="text-[11px] text-slate-500">${catLabel(b.category)}</span>
+              </div>
+              <h4 class="text-base font-bold text-white leading-snug">${escapeHtml(b.title)}</h4>
+              <p class="text-xs font-semibold text-sky-300">${escapeHtml(b.highlight)}</p>
+              <ul class="space-y-1.5 pt-1">${b.details.map(d => `<li class="text-xs text-slate-300 flex items-start gap-2"><span class="text-amber-400 mt-1">•</span><span>${escapeHtml(d)}</span></li>`).join('')}</ul>
+            </div>
+            <div class="pt-3 border-t border-slate-800/80 flex justify-end">
+              <a href="${b.link}" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-amber-300 hover:text-amber-200 inline-flex items-center gap-1"><span>前往官網查看細則</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+            </div>
+          </article>`).join('');
+      lucide.createIcons();
+    }
+
+    function catLabel(cat) {
+      return { dining: '餐飲美饌', hotel: '飯店與會籍', flight: '飛行與貴賓室', lifestyle: '生活與保障', campaigns: '限時禮遇／網購／百貨' }[cat] || '';
+    }
+
+    function renderDirectory() {
+      const q = (document.getElementById('dir-search').value || '').trim().toLowerCase();
+      const typeFilter = document.getElementById('dir-type-filter').value;
+      const filtered = DIRECTORY_DATA.filter(item => {
+        const matchRegion = dirRegionFilter === 'all' || item.region === dirRegionFilter;
+        const matchType = typeFilter === 'all' || item.type === typeFilter;
+        const text = (item.name + item.sub + item.offer + item.note).toLowerCase();
+        return matchRegion && matchType && (!q || text.includes(q));
+      });
+      document.getElementById('dir-result-count').textContent = `顯示 ${filtered.length} 筆精選合作據點`;
+      const tipBanner = document.getElementById('overseas-tip-banner');
+      if (tipBanner) tipBanner.classList.toggle('hidden', !(dirRegionFilter === 'overseas' || typeFilter.startsWith('overseas')));
+      const regionBadgeMap = { north: '北部', central: '中部', south: '南部', east: '東部', overseas: '海外／全球' };
+      const grid = document.getElementById('directory-grid');
+      grid.innerHTML = filtered.length === 0
+        ? `<div class="md:col-span-3 text-center py-10 text-sm text-slate-400 glass-panel rounded-2xl">沒有符合條件的合作餐廳或飯店。</div>`
+        : filtered.map(item => `
+          <div class="glass-panel rounded-2xl p-4 space-y-2.5 flex flex-col justify-between">
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded-md bg-slate-800 text-[11px] font-semibold text-slate-300">${regionBadgeMap[item.region]}</span>
+                <span class="text-[11px] font-bold ${item.type === 'overseas-hotel' ? 'text-amber-300' : (item.type === 'overseas-dining' ? 'text-rose-300' : (item.type === 'hotel-stay' ? 'text-sky-300' : 'text-emerald-300'))}">${escapeHtml(item.offer)}</span>
+              </div>
+              <h4 class="text-sm font-bold text-white pt-1">${escapeHtml(item.name)}</h4>
+              <p class="text-xs font-medium text-amber-200/90">${escapeHtml(item.sub)}</p>
+              <p class="text-[11px] text-slate-400 leading-relaxed pt-1">${escapeHtml(item.note)}</p>
+            </div>
+          </div>`).join('');
+    }
+
+    function renderCalculator() {
+      const welcomeVal = Number(document.getElementById('calc-welcome-select').value);
+      const diningCredit = Number(document.getElementById('calc-dining-credit').value);
+      const bogoCount = Number(document.getElementById('calc-bogo').value);
+      const limoCount = Number(document.getElementById('calc-limo').value);
+      const loungeCount = Number(document.getElementById('calc-lounge').value);
+      const hotelVal = Number(document.getElementById('calc-hotel').value);
+      const bogoVal = bogoCount * 2000;
+      const limoVal = limoCount * 1200;
+      const loungeVal = loungeCount * 900;
+      document.getElementById('calc-welcome-val').textContent = formatNT(welcomeVal);
+      document.getElementById('calc-dining-credit-val').textContent = formatNT(diningCredit);
+      document.getElementById('calc-bogo-val').textContent = `${bogoCount} 次 (${formatNT(bogoVal)})`;
+      document.getElementById('calc-limo-val').textContent = `${limoCount} 次 (${formatNT(limoVal)})`;
+      document.getElementById('calc-lounge-val').textContent = `${loungeCount} 次 (${formatNT(loungeVal)})`;
+      document.getElementById('calc-hotel-val').textContent = formatNT(hotelVal);
+      const total = welcomeVal + diningCredit + bogoVal + limoVal + loungeVal + hotelVal;
+      const annualFee = 36800;
+      const net = total - annualFee;
+      document.getElementById('calc-total-benefit').textContent = formatNT(total);
+      const netEl = document.getElementById('calc-net-value');
+      netEl.textContent = (net >= 0 ? '+' : '-') + formatNT(Math.abs(net));
+      netEl.className = `text-base sm:text-xl font-extrabold mt-1 ${net >= 0 ? 'text-emerald-400' : 'text-rose-400'}`;
+      document.getElementById('calc-roi-pct').textContent = `${Math.round((total / annualFee) * 100)}%`;
+
+      const dataVals = [welcomeVal, bogoVal, diningCredit, hotelVal, loungeVal, limoVal];
+      const labels = ['首刷禮', '五星買一送一', '白金美饌刷卡金', '住宿/FHR/週五趣', '機場貴賓室', '機場接送'];
+      const ctx = document.getElementById('roiChart').getContext('2d');
+      if (roiChartInstance) {
+        roiChartInstance.data.datasets[0].data = dataVals;
+        roiChartInstance.update();
+      } else {
+        roiChartInstance = new Chart(ctx, {
+          type: 'bar',
+          data: { labels, datasets: [{ label: '預估價值 (NT$)', data: dataVals, backgroundColor: ['#e5c158', '#34d399', '#fbbf24', '#38bdf8', '#a78bfa', '#94a3b8'], borderRadius: 6 }] },
+          options: { indexAxis: 'y', responsive: true, maintainAspectRatio: false, plugins: { legend: { display: false } }, scales: { x: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: 'rgba(148, 163, 184, 0.1)' } }, y: { ticks: { color: '#e2e8f0', font: { size: 11 } }, grid: { display: false } } } }
+        });
+      }
+    }
+
+    function initOrRefreshMap() {
+      if (typeof L === 'undefined') return;
+      if (!amexMap) {
+        amexMap = L.map('amex-map', { zoomControl: true }).setView([24.0, 120.8], 7);
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+          attribution: 'Tiles &copy; Esri',
+          maxZoom: 18
+        }).addTo(amexMap);
+        renderMapMarkers();
+      } else {
+        amexMap.invalidateSize();
+      }
+    }
+
+    function renderMapMarkers() {
+      if (!amexMap || typeof L === 'undefined') return;
+      Object.values(mapMarkers).forEach(m => amexMap.removeLayer(m));
+      mapMarkers = {};
+
+      const filtered = MAP_LOCATIONS.filter(loc => mapCatFilter === 'all' || loc.cat === mapCatFilter);
+      filtered.forEach(loc => {
+        const color = loc.cat === 'parking' ? '#fbbf24' : '#38bdf8';
+        const marker = L.circleMarker([loc.lat, loc.lng], {
+          radius: 9,
+          fillColor: color,
+          color: '#0f172a',
+          weight: 2,
+          opacity: 1,
+          fillOpacity: 0.92
+        }).addTo(amexMap);
+
+        marker.bindPopup(`
+          <div style="min-width:210px;font-size:12px;line-height:1.5;">
+            <div style="color:${color};font-weight:700;font-size:11px;">${escapeHtml(loc.badge)}</div>
+            <div style="font-weight:700;font-size:13px;margin:2px 0 4px;">${escapeHtml(loc.title)}</div>
+            <div style="color:#cbd5e1;font-size:11px;">📍 ${escapeHtml(loc.address)}</div>
+            <div style="color:#cbd5e1;font-size:11px;">🕒 ${escapeHtml(loc.hours)}</div>
+            <div style="color:#94a3b8;font-size:11px;margin-top:4px;border-top:1px solid #334155;padding-top:4px;">${escapeHtml(loc.rule)}</div>
+          </div>
+        `);
+        mapMarkers[loc.id] = marker;
+      });
+      renderMapCards(filtered);
+    }
+
+    function renderMapCards(filtered) {
+      const grid = document.getElementById('map-cards-grid');
+      if (!grid) return;
+      grid.innerHTML = filtered.map(loc => {
+        const isPark = loc.cat === 'parking';
+        return `
+          <button type="button" data-focus-loc="${loc.id}" class="text-left glass-panel rounded-2xl p-4 space-y-2 hover:border-amber-400/50 transition-all">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold ${isPark ? 'bg-amber-400/15 text-amber-300' : 'bg-sky-400/15 text-sky-300'}">${isPark ? '外圍免費停車' : '機場貴賓室'}</span>
+              <span class="text-[11px] text-slate-400">點擊定位 →</span>
+            </div>
+            <h4 class="text-sm font-bold text-white">${escapeHtml(loc.title)}</h4>
+            <p class="text-[11px] text-amber-200/90">${escapeHtml(loc.address)}</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">${escapeHtml(loc.rule)}</p>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+      document.getElementById('jump-to-dining-btn').addEventListener('click', () => switchTab('directory'));
+      document.getElementById('jump-to-gdc-list-btn').addEventListener('click', () => {
+        document.getElementById('dir-type-filter').value = 'overseas-dining';
+        dirRegionFilter = 'all';
+        document.querySelectorAll('.region-pill').forEach(p => {
+          const active = p.dataset.region === 'all';
+          p.className = `region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ${active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+        });
+        renderDirectory();
+        switchTab('directory');
+      });
+      document.getElementById('approval-date').addEventListener('change', (e) => { if (!e.target.value) return; state.approvalDate = e.target.value; saveState(); renderWelcome(); showToast('已更新核卡日期與 3 個月期限'); });
+      document.getElementById('plan-cash-btn').addEventListener('click', () => { state.welcomePlan = 'cash'; saveState(); renderWelcome(); });
+      document.getElementById('plan-points-btn').addEventListener('click', () => { state.welcomePlan = 'points'; saveState(); renderWelcome(); });
+      document.getElementById('chk-annual-fee').addEventListener('change', (e) => { state.paidAnnualFee = e.target.checked; saveState(); renderWelcome(); });
+      document.getElementById('chk-first-swipe').addEventListener('change', (e) => { state.firstSwipeDone = e.target.checked; saveState(); renderWelcome(); });
+      document.getElementById('add-spend-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const titleEl = document.getElementById('spend-title');
+        const amtEl = document.getElementById('spend-amount');
+        const cardEl = document.getElementById('spend-card');
+        const amt = Number(amtEl.value);
+        if (!titleEl.value.trim() || isNaN(amt) || amt <= 0) return;
+        state.spends.unshift({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6), title: titleEl.value.trim(), amount: amt, card: cardEl.value });
+        if (!state.firstSwipeDone) state.firstSwipeDone = true;
+        saveState(); titleEl.value = ''; amtEl.value = ''; renderWelcome(); showToast('已新增消費紀錄');
+      });
+      document.getElementById('spend-list').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-del-spend]');
+        if (!btn) return;
+        state.spends = state.spends.filter(s => s.id !== btn.dataset.delSpend);
+        saveState(); renderWelcome(); showToast('已刪除消費紀錄');
+      });
+      document.getElementById('onboarding-checklist').addEventListener('change', (e) => {
+        const chk = e.target.closest('[data-task-id]');
+        if (!chk) return;
+        state.checklist[chk.dataset.taskId] = chk.checked;
+        saveState(); renderWelcome();
+      });
+      document.getElementById('dining-credit-quarters').addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-toggle-credit]');
+        if (!btn) return;
+        const key = btn.dataset.toggleCredit;
+        state.diningCredits[key] = state.diningCredits[key] >= 2500 ? 0 : 2500;
+        saveState(); renderBenefits(); showToast('已更新白金美饌使用狀態');
+      });
+      document.getElementById('benefit-search').addEventListener('input', renderBenefits);
+      document.getElementById('reset-benefit-filter').addEventListener('click', () => {
+        document.getElementById('benefit-search').value = '';
+        benefitCatFilter = 'all';
+        document.querySelectorAll('.cat-pill').forEach(p => {
+          const active = p.dataset.cat === 'all';
+          p.className = `cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ${active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+        });
+        renderBenefits();
+      });
+      document.getElementById('benefit-category-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.cat-pill');
+        if (!btn) return;
+        benefitCatFilter = btn.dataset.cat;
+        document.querySelectorAll('.cat-pill').forEach(p => {
+          const active = p.dataset.cat === benefitCatFilter;
+          p.className = `cat-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ${active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+        });
+        renderBenefits();
+      });
+      document.getElementById('dir-search').addEventListener('input', renderDirectory);
+      document.getElementById('dir-type-filter').addEventListener('change', renderDirectory);
+      document.getElementById('dir-region-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.region-pill');
+        if (!btn) return;
+        dirRegionFilter = btn.dataset.region;
+        document.querySelectorAll('.region-pill').forEach(p => {
+          const active = p.dataset.region === dirRegionFilter;
+          p.className = `region-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ${active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+        });
+        renderDirectory();
+      });
+      ['calc-welcome-select', 'calc-dining-credit', 'calc-bogo', 'calc-limo', 'calc-lounge', 'calc-hotel'].forEach(id => {
+        document.getElementById(id).addEventListener('input', renderCalculator);
+      });
+      function encodeStateCode() {
+        return btoa(unescape(encodeURIComponent(JSON.stringify(state))));
+      }
+      function applyRestoredState(parsed) {
+        if (!parsed || typeof parsed !== 'object') throw new Error('invalid');
+        state = {
+          ...structuredClone(DEFAULT_STATE),
+          ...parsed,
+          diningCredits: { ...DEFAULT_STATE.diningCredits, ...(parsed.diningCredits || {}) },
+          checklist: { ...(parsed.checklist || {}) },
+          spends: Array.isArray(parsed.spends) ? parsed.spends : []
+        };
+        saveState();
+        renderWelcome();
+        renderBenefits();
+        renderDirectory();
+        switchTab(state.activeTab || 'welcome');
+      }
+
+      const backupModal = document.getElementById('backup-modal');
+      const codeBox = document.getElementById('backup-code-box');
+      document.getElementById('open-backup-modal-btn').addEventListener('click', () => {
+        codeBox.value = encodeStateCode();
+        backupModal.classList.remove('hidden');
+        backupModal.classList.add('flex');
+      });
+      document.getElementById('close-backup-modal-btn').addEventListener('click', () => {
+        backupModal.classList.add('hidden');
+        backupModal.classList.remove('flex');
+      });
+      backupModal.addEventListener('click', (e) => {
+        if (e.target === backupModal) {
+          backupModal.classList.add('hidden');
+          backupModal.classList.remove('flex');
+        }
+      });
+      document.getElementById('copy-code-btn').addEventListener('click', () => {
+        const code = encodeStateCode();
+        codeBox.value = code;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(() => showToast('已複製進度代碼！')).catch(() => {
+            codeBox.select();
+            document.execCommand('copy');
+            showToast('已複製進度代碼！');
+          });
+        } else {
+          codeBox.select();
+          document.execCommand('copy');
+          showToast('已複製進度代碼！');
+        }
+      });
+      document.getElementById('restore-code-btn').addEventListener('click', () => {
+        const raw = (codeBox.value || '').trim();
+        if (!raw) { showToast('請先貼上進度代碼'); return; }
+        try {
+          const parsed = JSON.parse(decodeURIComponent(escape(atob(raw))));
+          applyRestoredState(parsed);
+          backupModal.classList.add('hidden');
+          backupModal.classList.remove('flex');
+          showToast('已成功還原你的紀錄！');
+        } catch (err) {
+          showToast('進度代碼格式不正確，請確認完整貼上');
+        }
+      });
+      document.getElementById('export-json-btn').addEventListener('click', () => {
+        const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'amex_platinum_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('已下載備份檔案');
+      });
+      document.getElementById('import-json-input').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            applyRestoredState(parsed);
+            backupModal.classList.add('hidden');
+            backupModal.classList.remove('flex');
+            showToast('已從備份檔還原紀錄！');
+          } catch (err) {
+            showToast('無法讀取該備份檔，請確認檔案正確');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+            document.getElementById('map-filter-pills').addEventListener('click', (e) => {
+        const btn = e.target.closest('.map-pill');
+        if (!btn) return;
+        mapCatFilter = btn.dataset.mapCat;
+        document.querySelectorAll('.map-pill').forEach(p => {
+          const active = p.dataset.mapCat === mapCatFilter;
+          p.className = `map-pill px-3.5 py-1.5 rounded-full text-xs font-semibold ${active ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-300 hover:bg-slate-700'}`;
+        });
+        renderMapMarkers();
+      });
+      document.getElementById('map-focus-tw').addEventListener('click', () => {
+        initOrRefreshMap();
+        if (amexMap) amexMap.flyTo([23.8, 120.8], 7, { duration: 0.8 });
+      });
+      document.getElementById('map-focus-asia').addEventListener('click', () => {
+        initOrRefreshMap();
+        if (amexMap) amexMap.flyTo([22.0, 118.0], 4, { duration: 0.8 });
+      });
+      document.getElementById('map-focus-global').addEventListener('click', () => {
+        initOrRefreshMap();
+        if (amexMap) amexMap.flyTo([25.0, 15.0], 2, { duration: 0.8 });
+      });
+      document.getElementById('map-cards-grid').addEventListener('click', (e) => {
+        const card = e.target.closest('[data-focus-loc]');
+        if (!card) return;
+        const loc = MAP_LOCATIONS.find(x => x.id === card.dataset.focusLoc);
+        if (!loc) return;
+        initOrRefreshMap();
+        if (amexMap) {
+          amexMap.flyTo([loc.lat, loc.lng], loc.cat === 'parking' ? 14 : 11, { duration: 0.8 });
+          setTimeout(() => {
+            if (mapMarkers[loc.id]) mapMarkers[loc.id].openPopup();
+          }, 850);
+          document.getElementById('amex-map').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+      });
+      renderMapCards(MAP_LOCATIONS);
+      renderWelcome(); renderBenefits(); renderDirectory(); switchTab(state.activeTab || 'welcome'); lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
